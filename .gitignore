@@ -1,0 +1,6 @@
+jobs.db
+jobs.db-*
+report.html
+update.log
+__pycache__/
+*.pyc

@@ -1,0 +1,26 @@
+# Render Blueprint: one web service + a persistent disk for the SQLite history.
+# The disk is what keeps "first seen" / "closed" dates across restarts and deploys,
+# and persistent disks need a paid instance type (starter is the cheapest).
+services:
+  - type: web
+    name: campus-job-tracker
+    runtime: python
+    plan: starter
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: JOBS_DB
+        value: /data/jobs.db
+      - key: FETCH_EVERY_HOURS
+        value: "6"
+      - key: TZ
+        value: Asia/Kolkata
+    disk:
+      name: jobs-data
+      mountPath: /data
+      sizeGB: 1
